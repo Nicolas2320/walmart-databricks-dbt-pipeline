@@ -68,3 +68,41 @@ Happy modeling!
 [0m09:15:25.450254 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E641685510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E641291450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E640DF2150>]}
 [0m09:15:25.451254 [debug] [MainThread]: Flushing usage events
 [0m09:15:25.564936 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:36:10.851184 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23C2CC50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23C2FD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23C2E250>]}
+
+
+============================== 11:36:10.859741 | f04bc86e-4bce-4c07-9238-4c56e81075e8 ==============================
+[0m11:36:10.859741 [info ] [MainThread]: Running with dbt=1.12.2
+[0m11:36:10.859741 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\nicol\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt debug', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m11:36:10.911458 [info ] [MainThread]: dbt version: 1.12.2
+[0m11:36:10.913447 [info ] [MainThread]: python version: 3.11.3
+[0m11:36:10.915447 [info ] [MainThread]: python path: C:\Users\nicol\OneDrive\Documentos\Cursos\walmart_project\walmart_dbt\.venv\Scripts\python.exe
+[0m11:36:10.916448 [info ] [MainThread]: os info: Windows-10-10.0.26200-SP0
+[0m11:36:12.875495 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m11:36:12.876494 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m11:36:12.879041 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m11:36:14.616771 [info ] [MainThread]: Using profiles dir at C:\Users\nicol\.dbt
+[0m11:36:14.619306 [info ] [MainThread]: Using profiles.yml file at C:\Users\nicol\.dbt\profiles.yml
+[0m11:36:14.620306 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\nicol\OneDrive\Documentos\Cursos\walmart_project\walmart_dbt\dbt_project.yml
+[0m11:36:14.622308 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Internal Error
+  Profile should not be None if loading profile completed
+[0m11:36:14.624308 [debug] [MainThread]: Command `dbt debug` failed at 11:36:14.624308 after 4.01 seconds
+[0m11:36:14.626485 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23CC2590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23C3FDD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021E23C2CE90>]}
+[0m11:36:14.627501 [debug] [MainThread]: Flushing usage events
+[0m11:36:14.996682 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:24:07.395581 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000282253CB290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000282253E2D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000282253E27D0>]}
+
+
+============================== 12:24:07.406803 | cc311815-6ca3-4531-9d71-c2bd693f1b79 ==============================
+[0m12:24:07.406803 [info ] [MainThread]: Running with dbt=1.12.2
+[0m12:24:07.409801 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\nicol\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt compile --select products_t', 'log_path': 'logs'}
+[0m12:24:07.411800 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path c:\Users\nicol\OneDrive\Documentos\Cursos\walmart_project\walmart_dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m12:24:07.415798 [debug] [MainThread]: Command `dbt compile` failed at 12:24:07.414798 after 0.29 seconds
+[0m12:24:07.417322 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000282252FD7D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002822530FE90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002822530FE50>]}
+[0m12:24:07.418315 [debug] [MainThread]: Flushing usage events
+[0m12:24:08.106353 [debug] [MainThread]: An error was encountered while trying to flush usage events
