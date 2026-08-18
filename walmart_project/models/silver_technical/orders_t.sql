@@ -9,7 +9,6 @@ SELECT
 FROM 
     {{ source('walmart_databricks', 'orders') }} 
 WHERE
-    is_active='Y'
 {% if is_incremental() %}
-    AND updated_timestamp > (SELECT COALESCE(MAX(updated_timestamp), '1970-01-01') FROM {{ this }})
+    updated_timestamp > (SELECT COALESCE(MAX(updated_timestamp), '1970-01-01') FROM {{ this }})
 {% endif %}
