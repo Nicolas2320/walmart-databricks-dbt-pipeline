@@ -1,7 +1,7 @@
 {% set configs =[
 
     {
-        "table": "walmart.silver_t.orders_t",
+        "table": "walmart.silver_technical.orders_t",
         "columns":"""o.order_id,
                         o.store_id,
                         o.order_timestamp,
@@ -17,7 +17,7 @@
         "alias": "o"
     },
     {
-        "table": "walmart.silver_t.customers_t",
+        "table": "walmart.silver_technical.customers_t",
         "columns":"""    c.customer_id,
                         c.first_name AS customer_first_name,
                         c.last_name AS customer_last_name,
@@ -37,7 +37,7 @@
     },
 
     {
-        "table": "walmart.silver_t.order_items_t",
+        "table": "walmart.silver_technical.order_items_t",
         "columns":"""        oi.order_item_id,
                             oi.quantity,
                             oi.unit_price,
@@ -52,7 +52,7 @@
     },
 
     {
-        "table": "walmart.silver_t.products_t",
+        "table": "walmart.silver_technical.products_t",
         "columns":"""        p.product_id,
                             p.product_name,
                             p.category,
@@ -69,7 +69,7 @@
 
 
     {
-        "table": "walmart.silver_t.employees_t",
+        "table": "walmart.silver_technical.employees_t",
         "columns":"""        e.employee_id,
                                 e.first_name AS employee_first_name,
                                 e.last_name AS employee_last_name,
@@ -86,7 +86,7 @@
     },
 
     {
-        "table": "walmart.silver_t.stores_t",
+        "table": "walmart.silver_technical.stores_t",
         "columns":"""        s.store_name,
                             s.city AS store_city,
                             s.province AS store_province,
