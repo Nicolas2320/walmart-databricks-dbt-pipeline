@@ -33,3 +33,5 @@ models:
   walmart_project:
     silver_technical:
       +schema: silver_technical
+    silver_business:
+      +schema: silver_business
