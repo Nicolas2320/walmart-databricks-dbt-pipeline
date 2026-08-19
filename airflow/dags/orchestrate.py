@@ -1,10 +1,19 @@
+import os
+
 from airflow.sdk import dag, task
 
-@dag
+
+@dag(schedule="@hourly", catchup=False)
 def orchestrate():
     @task
     def ingest_cdc():
-        return "CDC data ingested"
+        from databricks.sdk import WorkspaceClient
+
+        w = WorkspaceClient()  # reads DATABRICKS_HOST / DATABRICKS_TOKEN from env
+        job_id = int(os.environ["DATABRICKS_CATALOG_INGEST_JOB_ID"])
+
+        run = w.jobs.run_now(job_id=job_id).result()
+        print(f"Databricks ingestion run {run.run_id} finished: {run.state.result_state}")
 
     @task.bash
     def source_dbt():

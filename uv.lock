@@ -3702,6 +3702,7 @@ source = { editable = "." }
 dependencies = [
     { name = "airflow-operators" },
     { name = "apache-airflow" },
+    { name = "databricks-sdk" },
     { name = "dbt-core" },
     { name = "dbt-databricks" },
 ]
@@ -3709,7 +3710,8 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "airflow-operators", specifier = ">=0.11.0" },
-    { name = "apache-airflow", specifier = "==3.2.2" },
+    { name = "apache-airflow", specifier = ">=3.2.2" },
+    { name = "databricks-sdk", specifier = ">=0.47.0" },
     { name = "dbt-core", specifier = ">=1.12.2" },
     { name = "dbt-databricks", specifier = ">=1.10.9" },
 ]
