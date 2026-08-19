@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from walmart-dbt!")
+    print("Hello from walmart-databricks-dbt-pipeline!")

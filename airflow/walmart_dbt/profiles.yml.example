@@ -1,4 +1,4 @@
-walmart_project:
+walmart_dbt:
   outputs:
     dev:
       type: databricks

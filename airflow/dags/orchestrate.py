@@ -33,31 +33,31 @@ def orchestrate():
 
     @task.bash
     def source_dbt():
-        return "cd /opt/airflow/walmart_project && dbt source freshness"
+        return "cd /opt/airflow/walmart_dbt && dbt source freshness"
 
     @task.bash
     def silver_technical():
-        return "cd /opt/airflow/walmart_project && dbt run -s 'silver_technical'"
+        return "cd /opt/airflow/walmart_dbt && dbt run -s 'silver_technical'"
 
     @task.bash
     def silver_technical_test():
-        return "cd /opt/airflow/walmart_project && dbt test -s 'silver_technical'"
+        return "cd /opt/airflow/walmart_dbt && dbt test -s 'silver_technical'"
 
     @task.bash
     def silver_business():
-        return "cd /opt/airflow/walmart_project && dbt test -s 'silver_business'"
+        return "cd /opt/airflow/walmart_dbt && dbt test -s 'silver_business'"
 
     @task.bash
     def gold_ephemeral():
-        return "cd /opt/airflow/walmart_project && dbt test -s 'gold/ephemeral'"
+        return "cd /opt/airflow/walmart_dbt && dbt test -s 'gold/ephemeral'"
 
     @task.bash
     def gold_dimensions():
-        return "cd /opt/airflow/walmart_project && dbt snapshot"
+        return "cd /opt/airflow/walmart_dbt && dbt snapshot"
 
     @task.bash
     def gold_fact():
-        return "cd /opt/airflow/walmart_project && dbt test -s 'gold/fact'"
+        return "cd /opt/airflow/walmart_dbt && dbt test -s 'gold/fact'"
 
     ingest_cdc() >> source_dbt() >> silver_technical() >> silver_technical_test() >> silver_business() >> gold_ephemeral() >> gold_dimensions() >> gold_fact()
 

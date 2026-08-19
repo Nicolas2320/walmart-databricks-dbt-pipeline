@@ -3696,7 +3696,7 @@ wheels = [
 ]
 
 [[package]]
-name = "walmart-dbt"
+name = "walmart-databricks-dbt-pipeline"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

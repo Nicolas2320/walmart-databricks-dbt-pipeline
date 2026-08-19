@@ -1,4 +1,0 @@
-# dbt_utils: provides reusable generic tests (e.g. accepted_range) not in dbt-core
-packages:
-  - package: dbt-labs/dbt_utils
-    version: [">=1.0.0", "<2.0.0"]
