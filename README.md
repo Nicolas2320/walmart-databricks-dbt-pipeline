@@ -66,7 +66,7 @@ The gold layer follows a **star schema**: a simple, widely-used way to model dat
 - **Fact:** `fact_orders`: one row per order line item (`order_item_id`), with foreign keys to every dimension and measures (`quantity`, `unit_price`, `line_amount`, `total_amount`).
 - **Dimensions:** `dim_customers`, `dim_employees`, `dim_orders`, `dim_products`, `dim_stores`: each keeps full history (SCD Type 2) via `dbt_valid_from` / `dbt_valid_to` columns, so past attribute changes (e.g. a customer's city, a product's price) are preserved instead of overwritten.
 
-Data quality is enforced with dbt generic tests (`not_null`, `unique`, `dbt_utils.accepted_range`) on every primary key and key business column, defined in [`walmart_dbt/models/silver_technical/properties.yml`](walmart_dbt/models/silver_technical/properties.yml).
+Data quality is enforced with dbt generic tests (`not_null`, `unique`, `dbt_utils.accepted_range`) on every primary key and key business column, defined in [`airflow/walmart_dbt/models/silver_technical/properties.yml`](airflow/walmart_dbt/models/silver_technical/properties.yml).
 
 ## Orchestration
 
@@ -88,29 +88,27 @@ ingest_cdc → source_dbt (freshness) → silver_technical (run) → silver_tech
 ## Project Structure
 
 ```
-├── airflow/                    # Airflow deployment
-│   ├── Dockerfile              # apache/airflow image + Python deps
-│   ├── docker-compose.yaml     # Local Airflow stack
-│   ├── requirements.txt        # dbt-core, dbt-databricks, databricks-sdk
-│   ├── .env.example            # Airflow/Databricks env var template
-│   ├── dags/
-│   │   └── orchestrate.py      # Hourly ingestion → dbt build DAG
-│   └── walmart_dbt/        # dbt project (mounted into the containers)
-│
-└── walmart_dbt/            # dbt project (source of truth)
-    ├── dbt_project.yml
-    ├── profiles.yml.example    # dbt connection profile template
-    ├── profiles.yml            # gitignored: see Getting Started
-    ├── models/
-    │   ├── source/              # source.yml: bronze table declarations
-    │   ├── silver_technical/    # incremental, typed, per-source-table models
-    │   ├── silver_business/     # obt_b.sql: one-big-table join
-    │   └── gold/
-    │       ├── ephemeral/       # deduplicated per-entity views
-    │       └── fact/            # fact_orders.sql
-    ├── snapshots/               # SCD2 dimension snapshots (dim_*.yml)
-    ├── macros/                  # custom_schema.sql: flat (non-prefixed) schema naming
-    └── tests/                   # singular data tests
+└── airflow/                    # Airflow deployment
+    ├── Dockerfile              # apache/airflow image + Python deps
+    ├── docker-compose.yaml     # Local Airflow stack
+    ├── requirements.txt        # dbt-core, dbt-databricks, databricks-sdk
+    ├── .env.example            # Airflow/Databricks env var template
+    ├── dags/
+    │   └── orchestrate.py      # Hourly ingestion → dbt build DAG
+    └── walmart_dbt/            # dbt project (mounted into the containers)
+        ├── dbt_project.yml
+        ├── profiles.yml.example    # dbt connection profile template
+        ├── profiles.yml            # gitignored: see Getting Started
+        ├── models/
+        │   ├── source/              # source.yml: bronze table declarations
+        │   ├── silver_technical/    # incremental, typed, per-source-table models
+        │   ├── silver_business/     # obt_b.sql: one-big-table join
+        │   └── gold/
+        │       ├── ephemeral/       # deduplicated per-entity views
+        │       └── fact/            # fact_orders.sql
+        ├── snapshots/               # SCD2 dimension snapshots (dim_*.yml)
+        ├── macros/                  # custom_schema.sql: flat (non-prefixed) schema naming
+        └── tests/                   # singular data tests
 ```
 
 ## Getting Started
@@ -126,19 +124,19 @@ ingest_cdc → source_dbt (freshness) → silver_technical (run) → silver_tech
 Configure your credentials using the provided example files, then fill them in with your own values:
 
 ```bash
-cp walmart_dbt/profiles.yml.example walmart_dbt/profiles.yml
+cp airflow/walmart_dbt/profiles.yml.example airflow/walmart_dbt/profiles.yml
 cp airflow/.env.example airflow/.env
 ```
 
-- [`walmart_dbt/profiles.yml.example`](walmart_dbt/profiles.yml.example): dbt connection profile (Databricks host, SQL warehouse HTTP path, token)
+- [`airflow/walmart_dbt/profiles.yml.example`](airflow/walmart_dbt/profiles.yml.example): dbt connection profile (Databricks host, SQL warehouse HTTP path, token)
 - [`airflow/.env.example`](airflow/.env.example): Airflow container env vars (Databricks credentials + the CDC ingestion job ID)
 
 ### 2. Run dbt locally
 
 ```bash
 uv sync
-uv run dbt deps --project-dir walmart_dbt
-uv run dbt build --project-dir walmart_dbt
+uv run dbt deps --project-dir airflow/walmart_dbt
+uv run dbt build --project-dir airflow/walmart_dbt
 ```
 
 ### 3. Run the full pipeline with Airflow
@@ -154,13 +152,13 @@ Then open the Airflow UI at [http://localhost:8080](http://localhost:8080) and t
 ## Testing & Data Quality
 
 - **Schema tests**: `not_null`, `unique`, and `dbt_utils.accepted_range` on every entity's primary key and critical columns.
-- **Singular tests**: [`tests/test_obt.sql`](walmart_dbt/tests/test_obt.sql) validates the integrity of the `obt_b` join.
+- **Singular tests**: [`tests/test_obt.sql`](airflow/walmart_dbt/tests/test_obt.sql) validates the integrity of the `obt_b` join.
 - **Source freshness**: checked at the start of every DAG run so stale bronze data blocks the pipeline instead of silently propagating.
 
 Run tests locally with:
 
 ```bash
-uv run dbt test --project-dir walmart_dbt
+uv run dbt test --project-dir airflow/walmart_dbt
 ```
 
 ## Future Tasks
