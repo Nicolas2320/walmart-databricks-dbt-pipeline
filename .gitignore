@@ -12,3 +12,5 @@ wheels/
 profiles.yml
 
 .env
+
+airflow/logs
