@@ -1,19 +1,35 @@
 import os
-
+from databricks.sdk import WorkspaceClient
 from airflow.sdk import dag, task
+from databricks.sdk.service.jobs import RunLifeCycleState, RunResultState
+import time
+import pendulum
 
+@dag(   
+        dag_id="orchestrate",
+        schedule="@hourly",
+        catchup=False,
+        start_date=pendulum.datetime(2026,8,20, tz="UTC")
+    )
 
-@dag(schedule="@hourly", catchup=False)
 def orchestrate():
     @task
     def ingest_cdc():
-        from databricks.sdk import WorkspaceClient
-
-        w = WorkspaceClient()  # reads DATABRICKS_HOST / DATABRICKS_TOKEN from env
+        w = WorkspaceClient()
         job_id = int(os.environ["DATABRICKS_CATALOG_INGEST_JOB_ID"])
 
-        run = w.jobs.run_now(job_id=job_id).result()
-        print(f"Databricks ingestion run {run.run_id} finished: {run.state.result_state}")
+        job_trigger = w.jobs.run_now(job_id=job_id)
+        while True:
+            job_run = w.jobs.get_run(job_trigger.run_id)
+            print(f"Job run status: {job_run.state.life_cycle_state}, result state: {job_run.state.result_state}")
+            if job_run.state.life_cycle_state in [RunLifeCycleState.TERMINATED, RunLifeCycleState.SKIPPED, RunLifeCycleState.INTERNAL_ERROR]:
+                if job_run.state.result_state == RunResultState.SUCCESS:
+                    print("Job completed successfully!")
+                    break
+                else:
+                    raise Exception(f"Job failed with state: {job_run.state.result_state}")
+            time.sleep(10)
+        return "CDC Ingestion completed"
 
     @task.bash
     def source_dbt():
